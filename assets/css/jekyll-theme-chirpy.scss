@@ -1,0 +1,332 @@
+---
+---
+
+@use 'abstracts/variables' with (
+  $theme: '{{ site.theme_mode }}'
+);
+
+/* prettier-ignore */
+@use 'main
+{%- if jekyll.environment == 'production' -%}
+  .bundle
+{%- endif -%}
+';
+
+/* append your custom style below */
+/* ========================================
+   1. Typography
+   ======================================== */
+
+:root {
+  --blog-font: "Pretendard Variable", Pretendard,
+    -apple-system, BlinkMacSystemFont,
+    "Apple SD Gothic Neo", sans-serif;
+
+  --blog-code-font: "JetBrains Mono",
+    "SFMono-Regular", Consolas, monospace;
+}
+
+/* 기본 글꼴 */
+body,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+li,
+table,
+button,
+input {
+  font-family: var(--blog-font);
+}
+
+/* 블로그 제목 및 사이드바 */
+#sidebar .site-title,
+#sidebar .site-subtitle,
+#sidebar .nav-link,
+#topbar-title {
+  font-family: var(--blog-font);
+}
+
+/* 게시글 목록 */
+#post-list .card-title,
+#post-list .card-text,
+#post-list .post-meta {
+  font-family: var(--blog-font);
+}
+
+/* 게시글 상세 페이지 */
+article h1,
+article .post-desc,
+.content {
+  font-family: var(--blog-font);
+}
+
+/* 코드 블록 및 인라인 코드 */
+code,
+pre,
+kbd,
+samp,
+.highlight,
+.highlight code,
+.highlight pre {
+  font-family: var(--blog-code-font);
+}
+/* ========================================
+   2. Text Readability
+   ======================================== */
+
+/* 한글 줄바꿈 및 가독성 */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+li,
+td,
+th {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+/* 게시글 목록 제목 */
+#post-list .card-title {
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: -0.025em;
+  color: #191f28;
+}
+
+/* 게시글 목록 설명 */
+#post-list .card-text,
+#post-list .card-text p {
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.8;
+  letter-spacing: -0.015em;
+  color: #6b7684;
+}
+
+/* 날짜 및 카테고리 */
+#post-list .post-meta {
+  font-size: 13px;
+  color: #6b7684;
+}
+
+/* 게시글 본문 */
+article .content {
+  font-size: 17px;
+  line-height: 1.85;
+  letter-spacing: -0.015em;
+  color: #333d4b;
+}
+
+/* 본문 문단 간격 */
+article .content p {
+  margin-bottom: 1.5rem;
+}
+
+/* 코드 블록 */
+article .content pre code {
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* 모바일 화면 */
+@media (max-width: 768px) {
+  #post-list .card-title {
+    font-size: 19px;
+  }
+
+  article .content {
+    font-size: 16px;
+    line-height: 1.8;
+  }
+}
+/* ========================================
+   3. Post Title & Subtitle
+   ======================================== */
+
+/* 게시글 상세 제목 */
+article h1.post-title {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: -0.035em;
+  color: #191f28;
+  margin-bottom: 6px;
+}
+
+/* 게시글 상세 부제목 */
+article .post-subtitle {
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: -0.025em;
+  color: #4e5968;
+  margin-top: 0;
+  margin-bottom: 20px;
+}
+
+/* 게시글 설명 */
+article .post-desc {
+  font-size: 16px;
+  line-height: 1.7;
+  letter-spacing: -0.015em;
+  color: #6b7684;
+}
+
+/* 메인 화면 부제목 */
+#post-list .card-subtitle-custom {
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+  color: #4e5968;
+  margin-top: 0;
+  margin-bottom: 12px;
+}
+
+/* 본문 대제목 */
+article .content h2 {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: -0.025em;
+  color: #191f28;
+}
+
+/* 본문 소제목 */
+article .content h3 {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+  color: #333d4b;
+}
+
+/* 모바일 환경 */
+@media (max-width: 768px) {
+  article h1.post-title {
+    font-size: 26px;
+  }
+
+  article .post-subtitle {
+    font-size: 19px;
+  }
+
+  article .post-desc {
+    font-size: 15px;
+  }
+
+  article .content h2 {
+    font-size: 22px;
+  }
+
+  article .content h3 {
+    font-size: 18px;
+  }
+
+  #post-list .card-subtitle-custom {
+    font-size: 16px;
+  }
+}
+/* ========================================
+   4. Post Metadata
+   ======================================== */
+
+/* 게시글 상단 메타데이터 */
+article > header .post-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  margin-top: 16px;
+  margin-bottom: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #8b95a1;
+}
+
+/* 날짜와 작성자, 읽기 시간 정렬 */
+article > header .post-meta > .d-flex {
+  justify-content: flex-start !important;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  margin-top: 0;
+  width: auto;
+}
+
+/* 작성자 앞 구분점 */
+article > header .post-meta > .d-flex > span::before {
+  content: "·";
+  margin-right: 12px;
+  color: #8b95a1;
+}
+
+/* 읽기 시간 앞 구분점 */
+article > header .post-meta .readtime::before {
+  content: "·";
+  margin-right: 12px;
+  color: #8b95a1;
+}
+
+/* 날짜, 작성자, 읽기 시간 글꼴 */
+article > header .post-meta time,
+article > header .post-meta em,
+article > header .post-meta a {
+  font-size: 14px;
+  font-weight: 500;
+  font-style: normal;
+  color: #6b7684;
+}
+
+/* 대표 이미지 영역 유지 */
+article > header .post-meta > .mt-3 {
+  flex-basis: 100%;
+}
+
+/* 모바일 환경 */
+@media (max-width: 768px) {
+  article > header .post-meta,
+  article > header .post-meta time,
+  article > header .post-meta em,
+  article > header .post-meta a {
+    font-size: 13px;
+  }
+}
+/* ========================================
+   5. Post Spacing
+   ======================================== */
+
+/* 게시글 설명 하단 여백 */
+article > header .post-desc {
+  margin-bottom: 16px !important;
+}
+
+/* 게시글 상단 영역 */
+article > header {
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+/* 목차 버튼 */
+article #toc-solo-trigger {
+  margin-top: 20px;
+  margin-bottom: 0;
+  padding: 6px 12px;
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: 8px;
+}
+
+/* 본문 시작 위치 */
+article > .content {
+  margin-top: 24px;
+}
