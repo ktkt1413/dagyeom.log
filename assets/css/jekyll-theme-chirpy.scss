@@ -330,3 +330,167 @@ article #toc-solo-trigger {
 article > .content {
   margin-top: 24px;
 }
+/* ========================================
+   6. Categories
+   ======================================== */
+
+/* 전체 카테고리 영역 */
+.blog-categories {
+  width: 100%;
+  margin-top: 24px;
+  font-family: var(--blog-font);
+}
+
+/* 전체 카테고리 및 게시글 개수 */
+.category-summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 4px 20px;
+  font-size: 14px;
+  font-weight: 400;
+  color: #6b7684;
+  border-bottom: 1px solid #e5e8eb;
+}
+
+/* 대분류 공통 스타일 */
+.blog-categories .category-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 15px 12px 15px 32px;
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+  border-bottom: 1px solid #e5e8eb;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+/* 카테고리명 */
+.blog-categories .category-name {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+/* 게시글 개수 */
+.blog-categories .category-count {
+  flex-shrink: 0;
+  min-width: 24px;
+  text-align: right;
+  font-size: 14px;
+  font-weight: 400;
+  color: #8b95a1;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 빈 카테고리 */
+.blog-categories .category-empty {
+  color: #8b95a1;
+  font-weight: 400;
+  cursor: default;
+}
+
+/* 활성 카테고리 */
+.blog-categories .category-active {
+  color: #191f28;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* 마우스 오버 */
+.blog-categories .category-active:hover,
+.blog-categories .subcategory-row:hover {
+  background-color: #f5f6f8;
+  color: #3182f6;
+  text-decoration: none;
+}
+
+/* 아코디언 영역 */
+.blog-categories .category-group {
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+}
+
+/* 기본 삼각형 제거 */
+.blog-categories summary {
+  position: relative;
+  list-style: none;
+}
+
+.blog-categories summary::-webkit-details-marker {
+  display: none;
+}
+
+/* 펼치기 아이콘 */
+.blog-categories summary::before {
+  content: "";
+  position: absolute;
+  left: 10px;
+  width: 7px;
+  height: 7px;
+  border-right: 1.5px solid #8b95a1;
+  border-bottom: 1.5px solid #8b95a1;
+  transform: rotate(-45deg);
+  transition: transform 0.2s ease;
+}
+
+/* 펼쳐진 상태 */
+.blog-categories details[open] > summary::before {
+  transform: rotate(45deg);
+}
+
+/* 펼쳐진 대분류 하단 구분선 */
+.blog-categories details[open] > summary {
+  border-bottom: none;
+}
+
+/* 소분류 전체 영역 */
+.blog-categories .subcategory-list {
+  padding-bottom: 8px;
+  border-bottom: 1px solid #e5e8eb;
+}
+
+/* 소분류 */
+.blog-categories .subcategory-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px 10px 52px;
+  font-size: 15px;
+  font-weight: 400;
+  color: #4e5968;
+  text-decoration: none;
+  border: none;
+  transition: background-color 0.2s ease;
+}
+
+/* 모바일 화면 */
+@media (max-width: 768px) {
+  .blog-categories {
+    margin-top: 16px;
+  }
+
+  .blog-categories .category-row {
+    font-size: 16px;
+    padding: 13px 8px 13px 28px;
+  }
+
+  .blog-categories .subcategory-row {
+    font-size: 14px;
+    padding: 9px 8px 9px 44px;
+  }
+
+  .blog-categories .category-count {
+    font-size: 13px;
+  }
+
+  .blog-categories summary::before {
+    left: 8px;
+  }
+}

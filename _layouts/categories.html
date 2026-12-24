@@ -1,0 +1,113 @@
+---
+layout: page
+---
+
+<div class="blog-categories">
+
+  <!-- 전체 카테고리 및 게시글 개수 -->
+  <div class="category-summary">
+    전체 카테고리 {{ site.data.categories | size }}개
+    <span>·</span>
+    게시글 {{ site.posts | size }}개
+  </div>
+
+  {% for category_name in site.data.categories %}
+
+    {% assign posts_of_category = site.categories[category_name] %}
+    {% assign post_count = posts_of_category | size %}
+    {% assign sub_categories = '' | split: '' %}
+
+    <!-- 소분류 수집 -->
+    {% for post in posts_of_category %}
+      {% assign sub = post.categories[1] %}
+
+      {% if sub %}
+        {% unless sub_categories contains sub %}
+          {% assign sub_categories = sub_categories | push: sub %}
+        {% endunless %}
+      {% endif %}
+    {% endfor %}
+
+    {% assign sub_categories = sub_categories | sort %}
+
+    {% capture category_url %}/categories/{{ category_name | slugify | url_encode }}/{% endcapture %}
+
+    <!-- 게시글이 없는 카테고리 -->
+    {% if post_count == 0 %}
+
+      <div class="category-row category-empty">
+        <span class="category-name">
+          {{ category_name | escape }}
+        </span>
+        <span class="category-count">0</span>
+      </div>
+
+    <!-- 소분류가 있는 카테고리 -->
+    {% elsif sub_categories.size > 0 %}
+
+      <details class="category-group">
+
+        <summary class="category-row category-active">
+          <span class="category-name">
+            {{ category_name | escape }}
+          </span>
+
+          <span class="category-count">
+            {{ post_count }}
+          </span>
+        </summary>
+
+        <div class="subcategory-list">
+
+          <a
+            href="{{ category_url | relative_url }}"
+            class="subcategory-row"
+          >
+            <span>전체 글</span>
+            <span class="category-count">
+              {{ post_count }}
+            </span>
+          </a>
+
+          {% for sub in sub_categories %}
+
+            {% capture sub_url %}/categories/{{ sub | slugify | url_encode }}/{% endcapture %}
+
+            <a
+              href="{{ sub_url | relative_url }}"
+              class="subcategory-row"
+            >
+              <span>{{ sub | escape }}</span>
+
+              <span class="category-count">
+                {{ site.categories[sub] | size }}
+              </span>
+            </a>
+
+          {% endfor %}
+
+        </div>
+
+      </details>
+
+    <!-- 게시글은 있지만 소분류가 없는 카테고리 -->
+    {% else %}
+
+      <a
+        href="{{ category_url | relative_url }}"
+        class="category-row category-active"
+      >
+        <span class="category-name">
+          {{ category_name | escape }}
+        </span>
+
+        <span class="category-count">
+          {{ post_count }}
+        </span>
+      </a>
+
+    {% endif %}
+
+  {% endfor %}
+
+</div>
