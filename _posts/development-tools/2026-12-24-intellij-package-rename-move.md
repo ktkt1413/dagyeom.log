@@ -1,5 +1,6 @@
 ---
-title: "IntelliJ에서 Java 패키지 변경하기 — Rename과 Move의 차이"
+title: "IntelliJ에서 Java 패키지 변경하기"
+subtitle: "Rename과 Move의 차이"
 description: "TableLink의 Java 패키지를 변경하며 Rename과 Move를 선택한 기준과 빌드 검증 방법을 정리한다."
 categories: [Development Tools, IDE]
 tags: [guide, intellij, java, refactoring, tablelink]
