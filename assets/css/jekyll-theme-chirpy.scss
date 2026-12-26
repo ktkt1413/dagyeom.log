@@ -494,3 +494,10 @@ article > .content {
     left: 8px;
   }
 }
+/* Mermaid 노드 라벨의 자동 줄바꿈 방지 */
+.mermaid .node .nodeLabel,
+.mermaid .node .nodeLabel p {
+  white-space: nowrap !important;
+  overflow-wrap: normal !important;
+  word-break: normal !important;
+}
